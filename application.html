@@ -44,6 +44,8 @@
 
   <main class="container portal-main">
 
+    <form class="application-form" method="post" action="api/submit.php">
+
     <section class="step-panel" id="step-personal">
       <section class="page-intro">
         <h1>Application</h1>
@@ -63,15 +65,15 @@
           <div class="form-grid">
             <div class="field">
               <label for="full-name" class="form-label">Full Name</label>
-              <input type="text" class="form-control" id="full-name" autocomplete="name" placeholder="As shown on your ID" required>
+              <input type="text" class="form-control" id="full-name" name="full_name" autocomplete="name" placeholder="As shown on your ID" required>
             </div>
             <div class="field">
               <label for="dob" class="form-label">Date of Birth</label>
-              <input type="date" class="form-control" id="dob" autocomplete="bday" required>
+              <input type="date" class="form-control" id="dob" name="dob" autocomplete="bday" required>
             </div>
             <div class="field">
               <label for="app-gender" class="form-label">Gender</label>
-              <select class="form-select" id="app-gender" required>
+              <select class="form-select" id="app-gender" name="gender" required>
                 <option value="" disabled selected>Select gender</option>
                 <option>Female</option>
                 <option>Male</option>
@@ -80,7 +82,7 @@
             </div>
             <div class="field">
               <label for="app-nationality" class="form-label">Nationality</label>
-              <select class="form-select" id="app-nationality" required>
+              <select class="form-select" id="app-nationality" name="nationality" required>
                 <option value="" disabled selected>Select nationality</option>
                 <option>Afghanistan
                 <option>Albania
@@ -281,15 +283,15 @@
             </div>
             <div class="field">
               <label for="app-email" class="form-label">Email</label>
-              <input type="email" class="form-control" id="app-email" autocomplete="email" placeholder="name@example.com" required>
+              <input type="email" class="form-control" id="app-email" name="email" autocomplete="email" placeholder="name@example.com" required>
             </div>
             <div class="field">
               <label for="app-phone" class="form-label">Phone Number</label>
-              <input type="tel" class="form-control" id="app-phone" autocomplete="tel" placeholder="+255 000 000 000" required>
+              <input type="tel" class="form-control" id="app-phone" name="phone" autocomplete="tel" placeholder="+255 000 000 000" required>
             </div>
             <div class="field full">
               <label for="app-address" class="form-label">Address</label>
-              <textarea class="form-control" id="app-address" autocomplete="street-address" rows="2" required></textarea>
+              <textarea class="form-control" id="app-address" name="address" autocomplete="street-address" rows="2" required></textarea>
             </div>
           </div>
         </fieldset>
@@ -323,11 +325,11 @@
           <div class="form-grid">
             <div class="field">
               <label for="school" class="form-label">Previous School</label>
-              <input type="text" class="form-control" id="school" placeholder="Name of your most recent school" required>
+              <input type="text" class="form-control" id="school" name="school" placeholder="Name of your most recent school" required>
             </div>
             <div class="field">
               <label for="education-level" class="form-label">Education Level</label>
-              <select class="form-select" id="education-level" required>
+              <select class="form-select" id="education-level" name="education_level" required>
                 <option value="" disabled selected>Select level</option>
                 <option>High School / Secondary</option>
                 <option>Diploma</option>
@@ -337,11 +339,11 @@
             </div>
             <div class="field">
               <label for="exam-year" class="form-label">Examination Year</label>
-              <input type="number" class="form-control" id="exam-year" min="1990" max="2030" placeholder="2026" required>
+              <input type="number" class="form-control" id="exam-year" name="exam_year" min="1990" max="2030" placeholder="2026" required>
             </div>
             <div class="field">
               <label for="certificate" class="form-label">Certificate Type</label>
-              <select class="form-select" id="certificate" required>
+              <select class="form-select" id="certificate" name="certificate" required>
                 <option value="" disabled selected>Select certificate</option>
                 <option>Secondary School Certificate</option>
                 <option>Higher Secondary Certificate</option>
@@ -351,7 +353,7 @@
             </div>
             <div class="field full">
               <label for="grades" class="form-label">Grade</label>
-              <input type="text" class="form-control" id="grades" placeholder="For example, 5 credits / GPA 3.8" required>
+              <input type="text" class="form-control" id="grades" name="grades" placeholder="For example, 5 credits / GPA 3.8" required>
             </div>
           </div>
         </fieldset>
@@ -388,7 +390,7 @@
           <div class="programme-picker">
             <div class="programme-level-field">
               <label for="programme-level" class="form-label">Award Level</label>
-              <select class="form-select programme-level" id="programme-level" required>
+              <select class="form-select programme-level" id="programme-level" name="programme_level" required>
                 <option value="" disabled selected>Select diploma or bachelor</option>
                 <option value="bachelor">Bachelor</option>
                 <option value="diploma">Diploma</option>
@@ -588,7 +590,7 @@
         <h2 id="completion-heading">CONFIRMATION</h2>
         <p>You have finished the application. Once submitted no return.</p>
         <label class="checkbox-label">
-          <input type="checkbox">
+          <input type="checkbox" name="declaration" value="yes">
           I hereby declare that the information provided in this application is true, accurate, and complete to the best of my knowledge.
         </label>
       </section>
@@ -596,7 +598,7 @@
       <div class="step-actions">
         <a class="btn shadow-sm btn-outline-secondary" href="#step-review">Back to Review</a>
         <div class="step-actions-end">
-          <a class="btn shadow-sm btn-primary" href="index.html">Submit Application</a>
+          <button type="submit" class="btn shadow-sm btn-primary">Submit Application</button>
         </div>
       </div>
     </section>
@@ -658,6 +660,8 @@
         </div>
       </div>
     </section>
+
+    </form>
 
   </main>
 

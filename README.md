@@ -14,9 +14,11 @@ card and a five-step application flow.
 - Bootstrap 5.3.3 CSS only (grid, form controls and utilities; no Bootstrap JavaScript)
 - Font Awesome Free 6.5.2 (icons)
 - Google Fonts (Inter)
+- PHP 8 (XAMPP only)
 
-No JavaScript, frameworks, backend, database or APIs are used. The campus image
-is stored locally; fonts and icons load from their CDNs when online.
+No JavaScript, frameworks or database are used. The application form posts to a
+PHP endpoint in XAMPP and stores submissions in a local JSON file. The campus
+image is stored locally; fonts and icons load from their CDNs when online.
 
 ## Folder structure
 
@@ -29,13 +31,28 @@ UniApply/
 ├── images/
 │   ├── campus.jpg
 │   └── DARCITY.jpg
+├── api/
+│   ├── submit.php
+│   └── get_data.php
+├── storage/
+│   └── data.json
 └── README.md
 ```
 
 ## How to view
 
-Open `index.html` in any modern web browser. No installation or server is
-needed. Keep the `images` folder intact so the background image path works.
+Copy the project to `C:\xampp\htdocs\my_web_app\UniApply` and open:
+
+`http://localhost/my_web_app/UniApply/index.html`
+
+The pages can also be opened directly for viewing, but submitting the
+application requires XAMPP/Apache to run the PHP endpoint. Submissions are
+saved to `storage/data.json` and displayed at:
+
+`http://localhost/my_web_app/UniApply/api/get_data.php`
+
+Keep the `images` folder intact for the background image, and keep the `api`
+and `storage` folders at the project root so the PHP paths work.
 
 ## Navigation
 
@@ -49,6 +66,7 @@ needed. Keep the `images` folder intact so the background image path works.
 | application.html | application.html#step-programme | Step 2 Continue |
 | application.html | application.html#step-review | Step 3 Continue |
 | application.html | application.html#step-confirmation | Step 4 Continue |
+| application.html | api/get_data.php | Submit Application, after form validation |
 | application.html | application.html#step-personal | Edit Step 1 |
 | application.html | index.html | Cancel / Return Home |
 
@@ -82,15 +100,19 @@ Real icons are provided by **Font Awesome Free 6.5.2**. Source links:
   Background, Programme Selection, Review and Confirmation. Later steps and
   progress links unlock only when earlier controls satisfy their native
   `required` constraints. Opening a later fragment early shows the locked
-  panel. No JavaScript, form submission or storage is involved. The gate is a
-  demo navigation aid, not real authentication.
+  panel. No JavaScript is involved. The gate is a demo navigation aid, not
+  real authentication.
 - Navigation uses fragment links, so entered values stay in the open document
   when moving between steps. They are not saved and are cleared by a reload.
   The programme radios keep `name="programme"` only for native grouping; no
   field values are placed in the address bar by the step links.
-- Review and Confirmation use only `NEEDS VERIFICATION` and `MISSING` states. No
-  application is submitted, no reference number is issued, and no official
-  record is created in this static demo.
+- Review and Confirmation show the collected answers before submission. The
+  Submit Application button posts to `api/submit.php`, which validates
+  the fields, saves the record to `storage/data.json` and redirects to
+  `api/get_data.php`.
+- No database or real authentication is used. The JSON file is the only local
+  record, and the generated `DCU-...` ID is not an official university
+  reference number.
 - The campus photograph is stored locally in `images/campus.jpg`
   (source: Unsplash) so the layout works without an internet connection.
 
